@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Educational Resources</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --chip: #1f2937;
+      --link: #93c5fd;
+      --focus: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, #0b1021 0%, var(--bg) 30%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      padding: 2.5rem 1rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 .5rem;
+      font-size: clamp(1.4rem, 2.5vw + .8rem, 2.2rem);
+      letter-spacing: .3px;
+    }
+    header p { margin: 0; color: var(--muted); }
+    .container {
+      width: min(1100px, 92vw);
+      margin: 1.5rem auto 3rem;
+    }
+    .toolbar {
+      display: grid;
+      gap: .75rem;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .search {
+      display: flex; gap: .5rem; align-items: center;
+      background: var(--card);
+      border: 1px solid #1f2937;
+      border-radius: .75rem; padding: .6rem .8rem;
+    }
+    .search input {
+      flex: 1; background: transparent; border: 0; outline: none; color: var(--text);
+      font-size: 1rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .chip {
+      background: var(--chip); color: var(--text);
+      border: 1px solid #243244;
+      padding: .35rem .65rem; border-radius: 999px; font-size: .9rem; cursor: pointer;
+      user-select: none;
+    }
+    .chip[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid color-mix(in srgb, var(--accent), transparent 70%); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid #1f2937;
+      border-radius: .9rem;
+      padding: 1rem;
+      display: flex; flex-direction: column; gap: .5rem;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #2f3d55; }
+    .card h3 {
+      margin: 0; font-size: 1.05rem; display: flex; align-items: center; gap: .5rem;
+    }
+    .badge {
+      background: #0b3b2a; color: #86efac; font-size: .7rem;
+      padding: .15rem .45rem; border-radius: .5rem; border: 1px solid #155e39;
+    }
+    .desc { color: var(--muted); font-size: .95rem; margin: 0; }
+    .links { display: grid; gap: .4rem; margin-top: .4rem; }
+    .links a {
+      text-decoration: none;
+      color: var(--link);
+      background: #0c1224;
+      border: 1px solid #1b2a44;
+      padding: .5rem .6rem; border-radius: .5rem;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .links a:hover, .links a:focus {
+      outline: none; border-color: var(--focus);
+      background: #0e1530;
+    }
+    footer {
+      text-align: center; color: var(--muted);
+      padding: 2rem 1rem 3rem;
+      font-size: .9rem;
+    }
+    .pill {
+      display: inline-block; margin-top: .6rem;
+      background: #2b2f45; border: 1px solid #3b4160;
+      border-radius: 999px; padding: .1rem .5rem; font-size: .75rem; color: #cbd5e1;
+    }
+    @media (max-width: 640px) {
+      .toolbar { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>🎓 Curated Educational Resources</h1>
+  <p>High‑quality learning sites across subjects. Filter by category or search by name/keyword.</p>
+</header>
+
+<main class="container">
+  <!-- Toolbar -->
+  <div class="toolbar" role="region" aria-label="Filters">
+    <div class="search" role="search">
+      <span aria-hidden="true">🔎</span>
+      <input id="searchInput" type="search" placeholder="Search resources (e.g., calculus, coding, research)…" autocomplete="off" />
+    </div>
+    <div class="chips" id="chipBar" aria-label="Categories">
+      <button class="chip" data-cat="all" aria-pressed="true">All</button>
+      <button class="chip" data-cat="general">General</button>
+      <button class="chip" data-cat="coding">Coding</button>
+      <button class="chip" data-cat="math">Math & Science</button>
+      <button class="chip" data-cat="research">Research</button>
+      <button class="chip" data-cat="humanities">Humanities</button>
+      <button class="chip" data-cat="career">Career & Skills</button>
+    </div>
+  </div>
+
+  <!-- Cards -->
+  <section class="grid" id="cards" aria-live="polite">
+    <!-- General -->
+    <article class="card" data-cat="general" data-keywords="courses videos lessons open courseware fundamentals school college">
+      <h3>🌐 Khan Academy <span class="badge">Free</span></h3>
+      <p class="desc">Master fundamentals from math to humanities with short, clear videos and exercises.</p>
+      <div class="links">
+        <a href="https://www.khanacademy.org/" target="_blank" rel="noopener noreferrer">Visit Khan Academy ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="general" data-keywords="mooc certificates credit online degree">
+      <h3>🎓 Coursera</h3>
+      <p class="desc">University‑backed MOOCs, specializations, and professional certificates.</p>
+      <div class="links">
+        <a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Explore Coursera ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="general" data-keywords="edx harvard mit mooc micro masters">
+      <h3>🏛️ edX</h3>
+      <p class="desc">Courses from top universities; audit for free or pursue verified tracks.</p>
+      <div class="links">
+        <a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">Browse edX ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="general" data-keywords="mit opencourseware ocw lecture notes problem sets">
+      <h3>🧠 MIT OpenCourseWare <span class="badge">Free</span></h3>
+      <p class="desc">Full course materials from MIT—lecture notes, assignments, exams.</p>
+      <div class="links">
+        <a href="https://ocw.mit.edu/" target="_blank" rel="noopener noreferrer">OpenCourseWare ↗</a>
+      </div>
+      <span class="pill">University</span>
+    </article>
+
+    <!-- Coding -->
+    <article class="card" data-cat="coding" data-keywords="learn to code web dev javascript html css backend">
+      <h3>💻 freeCodeCamp <span class="badge">Free</span></h3>
+      <p class="desc">Hands‑on, project‑based curriculum for web development and more.</p>
+      <div class="links">
+        <a href="https://www.freecodecamp.org/" target="_blank" rel="noopener noreferrer">Start coding ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="coding" data-keywords="documentation web standards css javascript reference">
+      <h3>📘 MDN Web Docs</h3>
+      <p class="desc">Authoritative documentation for web technologies and APIs.</p>
+      <div class="links">
+        <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">Open MDN ↗</a>
+      </div>
+      <span class="pill">Reference</span>
+    </article>
+
+    <article class="card" data-cat="coding" data-keywords="tutorials examples snippets">
+      <h3>🔧 W3Schools</h3>
+      <p class="desc">Beginner‑friendly tutorials and examples for HTML, CSS, JS, SQL, and more.</p>
+      <div class="links">
+        <a href="https://www.w3schools.com/" target="_blank" rel="noopener noreferrer">Go to W3Schools ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="coding" data-keywords="competitive programming data structures algorithms">
+      <h3>🧩 GeeksforGeeks</h3>
+      <p class="desc">Explanations and practice problems on DSA, system design, and interviews.</p>
+      <div class="links">
+        <a href="https://www.geeksforgeeks.org/" target="_blank" rel="noopener noreferrer">Visit GfG ↗</a>
+      </div>
+    </article>
+
+    <!-- Math & Science -->
+    <article class="card" data-cat="math" data-keywords="physics lectures walter lewin demonstrations">
+      <h3>🪐 MIT Physics (OpenCourseWare) <span class="badge">Free</span></h3>
+      <p class="desc">Classic physics courses with engaging lectures and problem sets.</p>
+      <div class="links">
+        <a href="https://ocw.mit.edu/courses/physics/" target="_blank" rel="noopener noreferrer">MIT Physics ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="math" data-keywords="nptel swayam india engineering gate">
+      <h3>🇮🇳 NPTEL / SWAYAM <span class="badge">Free</span></h3>
+      <p class="desc">Government‑backed courses from IITs & IISc; great for engineering and GATE prep.</p>
+      <div class="links">
+        <a href="https://swayam.gov.in/" target="_blank" rel="noopener noreferrer">Open SWAYAM ↗</a>
+        <a href="https://nptel.ac.in/" target="_blank" rel="noopener noreferrer">Open NPTEL ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="math" data-keywords="chemistry biology medicine">
+      <h3>🔬 CrashCourse</h3>
+      <p class="desc">Fast‑paced video series on science, history, literature, and more.</p>
+      <div class="links">
+        <a href="https://www.youtube.com/@crashcourse" target="_blank" rel="noopener noreferrer">Watch CrashCourse ↗</a>
+      </div>
+      <span class="pill">Video</span>
+    </article>
+
+    <!-- Research -->
+    <article class="card" data-cat="research" data-keywords="preprints physics cs math papers">
+      <h3>📄 arXiv <span class="badge">Free</span></h3>
+      <p class="desc">Preprints across physics, mathematics, CS, and more.</p>
+      <div class="links">
+        <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">Browse arXiv ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="research" data-keywords="scholarly search citations metrics">
+      <h3>🔎 Google Scholar</h3>
+      <p class="desc">Search academic literature and track citations.</p>
+      <div class="links">
+        <a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Open Scholar ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="research" data-keywords="biomed life sciences medicine">
+      <h3>🧬 PubMed</h3>
+      <p class="desc">Database of biomedical literature, abstracts, and links to full texts.</p>
+      <div class="links">
+        <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener noreferrer">Search PubMed ↗</a>
+      </div>
+    </article>
+
+    <!-- Humanities -->
+    <article class="card" data-cat="humanities" data-keywords="books ebooks classics literature">
+      <h3>📚 Project Gutenberg <span class="badge">Free</span></h3>
+      <p class="desc">60,000+ free ebooks—public domain classics.</p>
+      <div class="links">
+        <a href="https://www.gutenberg.org/" target="_blank" rel="noopener noreferrer">Project Gutenberg ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="humanities" data-keywords="talks ideas education ted ed animation">
+      <h3>🎥 TED‑Ed</h3>
+      <p class="desc">Short, animated lessons that spark curiosity across subjects.</p>
+      <div class="links">
+        <a href="https://ed.ted.com/" target="_blank" rel="noopener noreferrer">Go to TED‑Ed ↗</a>
+      </div>
+      <span class="pill">Video</span>
+    </article>
+
+    <article class="card" data-cat="humanities" data-keywords="encyclopedia reference summaries">
+      <h3>🧭 Wikipedia</h3>
+      <p class="desc">Starting point for overviews; always check citations for deeper study.</p>
+      <div class="links">
+        <a href="https://www.wikipedia.org/" target="_blank" rel="noopener noreferrer">Open Wikipedia ↗</a>
+      </div>
+      <span class="pill">Reference</span>
+    </article>
+
+    <!-- Career & Skills -->
+    <article class="card" data-cat="career" data-keywords="coding practice interview algorithms">
+      <h3>🧠 LeetCode</h3>
+      <p class="desc">Practice coding problems and prepare for technical interviews.</p>
+      <div class="links">
+        <a href="https://leetcode.com/" target="_blank" rel="noopener noreferrer">Try LeetCode ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="career" data-keywords="version control hosting repositories">
+      <h3>🐙 GitHub</h3>
+      <p class="desc">Explore open‑source projects and learn from real‑world code.</p>
+      <div class="links">
+        <a href="https://github.com/explore" target="_blank" rel="noopener noreferrer">Explore GitHub ↗</a>
+      </div>
+    </article>
+
+    <article class="card" data-cat="career" data-keywords="questions answers programming">
+      <h3>💬 Stack Overflow</h3>
+      <p class="desc">Search and ask programming questions; learn from community answers.</p>
+      <div class="links">
+        <a href="https://stackoverflow.com/" target="_blank" rel="noopener noreferrer">Visit Stack Overflow ↗</a>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>
+  Built with ♥ for learners. Tip: Use the search box to filter by topic (e.g., “calculus”, “python”, “history”).
+</footer>
+
+<script>
+  (function () {
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const search = document.getElementById('searchInput');
+
+    let activeCat = 'all';
+    let query = '';
+
+    function normalize(str) { return str.toLowerCase().trim(); }
+
+    function matchCard(card) {
+      const cat = card.getAttribute('data-cat');
+      const text = (card.innerText + ' ' + (card.getAttribute('data-keywords') || '')).toLowerCase();
+      const catOk = (activeCat === 'all') || (cat === activeCat);
+      const qOk = !query || text.includes(query);
+      return catOk && qOk;
+    }
+
+    function render() {
+      let visible = 0;
+      cards.forEach(c => {
+        if (matchCard(c)) { c.style.display = ''; visible++; }
+        else { c.style.display = 'none'; }
+      });
+      // If none visible, optionally show a gentle hint
+      if (!document.getElementById('noResults')) {
+        const span = document.createElement('div');
+        span.id = 'noResults';
+        span.style.cssText = 'text-align:center;color:#94a3b8;margin:1rem 0;';
+        span.textContent = 'No matches. Try a different term or category.';
+        document.querySelector('.container').appendChild(span);
+      }
+      document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        chips.forEach(c => c.setAttribute('aria-pressed', 'false'));
+        chip.setAttribute('aria-pressed', 'true');
+        activeCat = chip.dataset.cat;
+        render();
+      });
+    });
+
+    search.addEventListener('input', () => {
+      query = normalize(search.value);
+      render();
+    });
+
+    // Keyboard shortcut: / focuses search
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== search) {
+        e.preventDefault(); search.focus();
+      }
+    });
+
+    render();
+  })();
+</script>
+</body>
+</html>
